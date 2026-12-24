@@ -244,13 +244,14 @@ footer a{display:inline-block;padding:4px 0}
     } catch (e) { avisar('No pudimos abrir tu invitación. Revisa tu conexión.', true); }
   }
 
-  function pintarListo(correo, correoEnviado) {
+  function pintarListo(correo, correoEnviado, enCalendario) {
     const van = personas.filter(p => p.asiste).map(p => p.nombre);
-    $('listo-img').hidden = $('calendario').hidden = !van.length;
+    $('listo-img').hidden = !van.length;
+    $('calendario').hidden = !van.length || !!enCalendario;
     $('listo-titulo').textContent = van.length ? '¡Gracias, ' + unir(van) + '!' : 'Gracias por avisarnos';
     $('listo-texto').textContent = van.length
       ? (van.length > 1 ? 'Su' : 'Tu') + ' asistencia quedó confirmada. Nos vemos el sábado 27 de febrero a la 1:30 p.m. en la iglesia. La ceremonia empieza a las 2:00 p.m.'
-        + (correoEnviado ? ' Enviamos la invitación a ' + correo + '. Si no la ves, revisa la carpeta de spam.' : '')
+        + (correoEnviado ? ' Enviamos la invitación' + (enCalendario ? ' y el evento para el calendario' : '') + ' a ' + correo + '. Si no la ves, revisa la carpeta de spam.' : '')
       : (personas.length > 1 ? 'Los' : 'Te') + ' vamos a extrañar ese día. Si algo cambia, puedes volver a abrir este enlace.';
     mostrar('listo');
     $('listo').focus({preventScroll: true});
@@ -278,7 +279,7 @@ footer a{display:inline-block;padding:4px 0}
       const r = await guardar({id, nombres: personas.map(p => p.nombre), asisten, correo});
       if (!r.ok) throw new Error(r.error);
       personas = personas.map((p, i) => ({nombre: p.nombre, asiste: asisten[i]}));
-      pintarListo(correo, r.correoEnviado);
+      pintarListo(correo, r.correoEnviado, r.calendario);
     } catch (err) {
       $('error').textContent = 'No se pudo enviar. Tu respuesta sigue aquí: intenta de nuevo.';
     } finally { boton.disabled = false; boton.textContent = 'Confirmar'; }
