@@ -12,14 +12,14 @@
 <meta property="og:site_name" content="Esteban &amp; Valentina">
 <meta property="og:locale" content="es_CO">
 <meta property="og:title" content="Confirmación Matrimonio Esteban &amp; Valentina">
-<meta property="og:description" content="Nos casamos en Llanogrande. Confirma aquí tu asistencia antes del 20 de enero.">
+<meta property="og:description" content="Hay días que se convierten en recuerdos para toda la vida. Confirma aquí tu asistencia antes del 20 de enero.">
 <meta property="og:image" content="https://emunera10-cyber.github.io/estebanyvalentina/img/tarjeta.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Esteban y Valentina">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Confirmación Matrimonio Esteban &amp; Valentina">
-<meta name="twitter:description" content="Nos casamos en Llanogrande. Confirma aquí tu asistencia antes del 20 de enero.">
+<meta name="twitter:description" content="Hay días que se convierten en recuerdos para toda la vida. Confirma aquí tu asistencia antes del 20 de enero.">
 <meta name="twitter:image" content="https://emunera10-cyber.github.io/estebanyvalentina/img/tarjeta.jpg">
 <meta name="theme-color" content="#EEEDE7">
 <style>
@@ -82,6 +82,7 @@ legend{padding:0}
 .lugar img{height:380px;width:100%;object-fit:contain;object-position:left bottom;margin-bottom:34px}
 .lugar h2{font-size:clamp(28px,3.4vw,42px)}
 .lugar p{margin:18px 0 24px;font-weight:500}
+.lugar p.frase{margin-bottom:0;font-weight:350;max-width:44ch}
 .lugar .boton{align-self:flex-start}
 
 /* Cierre */
@@ -115,7 +116,8 @@ footer a{display:inline-block;padding:4px 0}
 <section id="confirmar" class="ancho">
   <div class="intro">
     <h2>Confirma tu asistencia</h2>
-    <p>Hemos reservado cada lugar con especial cuidado. Por favor confirma antes del <strong>20 de enero de 2027</strong>.</p>
+    <p>Hay días que se convierten en recuerdos para toda la vida. Para nosotros, este es uno de ellos.</p>
+    <p>Cada persona que nos acompañe ocupa un lugar especial en nuestras vidas. Agradecemos de corazón tu confirmación antes del <strong>20 de enero de 2027</strong>.</p>
     <img src="img/sobre.jpg" alt="" width="760" height="526">
   </div>
 
@@ -155,12 +157,14 @@ footer a{display:inline-block;padding:4px 0}
   <div class="lugar">
     <img src="img/iglesia.jpg" alt="Ilustración de la iglesia" loading="lazy">
     <h2>Nuestra ceremonia</h2>
+    <p class="frase">En un lugar cuya historia ha perdurado a través del tiempo, comenzará ante Dios la nuestra, con la promesa de construir un amor que perdure toda la vida.</p>
     <p>Iglesia Nuestra Señora de Chiquinquirá - El Tablazo<br>Llanogrande, Antioquia<br>2:00 p.m.</p>
     <a class="boton" href="https://waze.com/ul/hd346gnkkz" target="_blank" rel="noopener">Ubicación</a>
   </div>
   <div class="lugar">
     <img src="img/recepcion.jpg" alt="Ilustración del restaurante La Hoguera" loading="lazy">
     <h2>Nuestra recepción</h2>
+    <p class="frase">Después de la ceremonia, los esperamos en La Hoguera para prolongar la alegría de este día entre buena música, una mesa compartida y momentos para recordar.</p>
     <p>Restaurante La Hoguera<br>Vereda Cabeceras, Rionegro<br>3:30 p.m.</p>
     <a class="boton" href="https://waze.com/ul/hd346eth4j" target="_blank" rel="noopener">Ubicación</a>
   </div>
@@ -264,17 +268,17 @@ footer a{display:inline-block;padding:4px 0}
   function pintarListo(envio) {
     const nombres = personas.map(p => p.nombre), van = personas.filter(p => p.asiste).map(p => p.nombre);
     const varios = (van.length || nombres.length) > 1;
-    const porque = varios ? 'Si recibieron esta invitación es porque son muy importantes para nosotros dos'
-      : 'Si recibiste esta invitación es porque eres muy importante para nosotros dos';
+    const porque = varios ? 'Si recibieron esta invitación es porque ocupan un lugar especial en nuestras vidas y son muy importantes para nosotros dos'
+      : 'Si recibiste esta invitación es porque ocupas un lugar especial en nuestras vidas y eres muy importante para nosotros dos';
     $('listo-img').hidden = !van.length;
     $('calendario').parentElement.hidden = !van.length || !envio || !!envio.calendario;
     $('listo-titulo').textContent = '¡Gracias, ' + unir(van.length ? van : nombres) + '!';
     $('listo-texto').textContent = van.length
-      ? 'Nos alegra muchísimo saber que ' + (varios ? 'estarán' : 'estarás') + ' ahí. ' + porque + ', y queremos vivir ese día a ' + (varios ? 'su' : 'tu') + ' lado.'
+      ? 'Nos alegra muchísimo saber que ' + (varios ? 'estarán' : 'estarás') + ' ahí. ' + porque + '. Hemos soñado mucho con este momento, y la alegría de vivirlo es hacerlo a ' + (varios ? 'su' : 'tu') + ' lado.'
       : (varios ? 'Los' : 'Te') + ' vamos a extrañar muchísimo. ' + porque + ', y sabemos que ese día nos ' + (varios ? 'acompañarán' : 'acompañarás') + ' con el corazón.';
-    $('listo-oracion').textContent = (varios ? 'Les' : 'Te') + ' pedimos mucha oración por nosotros y por nuestro matrimonio.';
+    $('listo-oracion').textContent = 'Ese día comenzará ante Dios nuestra historia. ' + (varios ? 'Les' : 'Te') + ' pedimos de corazón mucha oración por nosotros y por nuestro matrimonio.';
     $('listo-datos').hidden = !van.length;
-    $('listo-datos').textContent = 'Nos vemos el sábado 27 de febrero a la 1:30 p.m. en la iglesia. La ceremonia empieza a las 2:00 p.m.'
+    $('listo-datos').textContent = (varios ? 'Los' : 'Te') + ' esperamos el sábado 27 de febrero a la 1:30 p.m. en la iglesia, para ' + (varios ? 'ubicarse' : 'ubicarte') + ' con tranquilidad antes de la ceremonia de las 2:00 p.m. Será una velada memorable de principio a fin.'
       + (envio && envio.correoEnviado ? ' Enviamos la invitación' + (envio.calendario ? ' y el evento para el calendario' : '') + ' a ' + envio.correo + '. Si no la ves, revisa la carpeta de spam.' : '');
     const mensaje = nombres.length > 1 ? 'Hola, somos ' + unir(nombres) + '. Queremos cambiar nuestra respuesta para el matrimonio: '
       : 'Hola, soy ' + nombres[0] + '. Quiero cambiar mi respuesta para el matrimonio: ';
