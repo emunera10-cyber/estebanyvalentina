@@ -62,7 +62,8 @@ legend{padding:0}
 .bloque{margin-top:34px}
 #listo img{width:min(300px,70%);margin-bottom:26px}
 #listo h2{font-size:clamp(28px,3.4vw,40px)}
-#listo h2+p{margin-top:14px}
+#listo p{margin-top:14px}
+#listo-texto{font-size:1.12em}
 
 /* El día */
 .dia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 72px;padding-bottom:120px}
@@ -115,7 +116,6 @@ footer a{display:inline-block;padding:4px 0}
 
     <form id="formulario" novalidate hidden>
       <p class="hola" id="hola"></p>
-      <p id="previa" hidden></p>
       <div id="preguntas"></div>
       <button class="enlace" type="button" id="por-persona">¿No van todos? Responder por persona</button>
       <div class="bloque" id="bloque-correo">
@@ -131,12 +131,12 @@ footer a{display:inline-block;padding:4px 0}
       <img id="listo-img" src="img/baile.jpg" alt="">
       <h2 id="listo-titulo"></h2>
       <p id="listo-texto"></p>
-      <div class="accion">
-        <a class="boton" id="calendario" target="_blank" rel="noopener">Agregar a Google Calendar</a>
-        <button class="enlace" type="button" id="cambiar">Cambiar la respuesta</button>
-      </div>
+      <p id="listo-oracion"></p>
+      <p id="listo-datos"></p>
+      <div class="accion"><a class="boton" id="calendario" target="_blank" rel="noopener">Agregar a Google Calendar</a></div>
+      <p class="nota">¿Cambió algo? Escríbele por WhatsApp a <a data-cambio="573015972203" target="_blank" rel="noopener">Esteban</a> o a <a data-cambio="573175754658" target="_blank" rel="noopener">Valentina</a>.</p>
     </div>
-    <p class="nota">¿Tienes alguna duda? Escríbele a <a href="https://wa.me/573015972203">Esteban</a> o a <a href="https://wa.me/573175754658">Valentina</a>.</p>
+    <p class="nota" id="dudas">¿Tienes alguna duda? Escríbele a <a href="https://wa.me/573015972203">Esteban</a> o a <a href="https://wa.me/573175754658">Valentina</a>.</p>
   </div>
 </section>
 
@@ -175,7 +175,10 @@ footer a{display:inline-block;padding:4px 0}
   let separadas = false;  // true = una pregunta por persona
 
   const unir = n => n.length < 2 ? n.join('') : n.slice(0, -1).join(', ') + ' & ' + n[n.length - 1];
-  const mostrar = x => ['aviso', 'formulario', 'listo'].forEach(y => $(y).hidden = y !== x);
+  const mostrar = x => {
+    ['aviso', 'formulario', 'listo'].forEach(y => $(y).hidden = y !== x);
+    $('dudas').hidden = x === 'listo';
+  };
   const campos = () => [...document.querySelectorAll('#preguntas fieldset')];
   const elegidos = () => campos().map(f => f.querySelector('input:checked')?.value);
 
@@ -222,8 +225,6 @@ footer a{display:inline-block;padding:4px 0}
     const varias = personas.length > 1;
     separadas = personas.some(p => p.asiste !== personas[0].asiste);
     $('hola').textContent = unir(personas.map(p => p.nombre));
-    $('previa').hidden = personas.some(p => typeof p.asiste !== 'boolean');
-    $('previa').textContent = varias ? 'Ya recibimos su respuesta. Si algo cambió, pueden actualizarla aquí.' : 'Ya recibimos tu respuesta. Si algo cambió, puedes actualizarla aquí.';
     $('titulo-correo').textContent = varias ? 'Un correo electrónico' : 'Tu correo electrónico';
     $('error').textContent = '';
     pintarPreguntas();
@@ -238,24 +239,37 @@ footer a{display:inline-block;padding:4px 0}
     try {
       // Google a veces falla en la primera consulta: se intenta dos veces.
       const r = await consultar().catch(consultar);
-      if (r.ok) { personas = r.personas; pintarFormulario(); }
+      if (r.ok) {
+        personas = r.personas;
+        // Quien ya respondió ve su confirmación. Los cambios se piden por WhatsApp.
+        if (personas.every(p => typeof p.asiste === 'boolean')) pintarListo(); else pintarFormulario();
+      }
       else if (r.error === 'enlace') avisar('No reconocemos este enlace. Revisa que esté completo o escríbenos.');
       else avisar('No pudimos abrir tu invitación.', true);
     } catch (e) { avisar('No pudimos abrir tu invitación. Revisa tu conexión.', true); }
   }
 
-  function pintarListo(correo, correoEnviado, enCalendario) {
-    const van = personas.filter(p => p.asiste).map(p => p.nombre);
+  // envio = {correo, correoEnviado, calendario}. Falta cuando la persona vuelve a abrir su enlace.
+  function pintarListo(envio) {
+    const nombres = personas.map(p => p.nombre), van = personas.filter(p => p.asiste).map(p => p.nombre);
+    const varios = (van.length || nombres.length) > 1;
+    const porque = varios ? 'Si recibieron esta invitación es porque son muy importantes para nosotros dos'
+      : 'Si recibiste esta invitación es porque eres muy importante para nosotros dos';
     $('listo-img').hidden = !van.length;
-    $('calendario').hidden = !van.length || !!enCalendario;
-    $('listo-titulo').textContent = van.length ? '¡Gracias, ' + unir(van) + '!' : 'Gracias por avisarnos';
+    $('calendario').parentElement.hidden = !van.length || !envio || !!envio.calendario;
+    $('listo-titulo').textContent = '¡Gracias, ' + unir(van.length ? van : nombres) + '!';
     $('listo-texto').textContent = van.length
-      ? (van.length > 1 ? 'Su' : 'Tu') + ' asistencia quedó confirmada. Nos vemos el sábado 27 de febrero a la 1:30 p.m. en la iglesia. La ceremonia empieza a las 2:00 p.m.'
-        + (correoEnviado ? ' Enviamos la invitación' + (enCalendario ? ' y el evento para el calendario' : '') + ' a ' + correo + '. Si no la ves, revisa la carpeta de spam.' : '')
-      : (personas.length > 1 ? 'Los' : 'Te') + ' vamos a extrañar ese día. Si algo cambia, puedes volver a abrir este enlace.';
+      ? 'Nos alegra muchísimo saber que ' + (varios ? 'estarán' : 'estarás') + ' ahí. ' + porque + ', y queremos vivir ese día a ' + (varios ? 'su' : 'tu') + ' lado.'
+      : (varios ? 'Los' : 'Te') + ' vamos a extrañar muchísimo. ' + porque + ', y sabemos que ese día nos ' + (varios ? 'acompañarán' : 'acompañarás') + ' con el corazón.';
+    $('listo-oracion').textContent = (varios ? 'Les' : 'Te') + ' pedimos mucha oración por nosotros y por nuestro matrimonio.';
+    $('listo-datos').hidden = !van.length;
+    $('listo-datos').textContent = 'Nos vemos el sábado 27 de febrero a la 1:30 p.m. en la iglesia. La ceremonia empieza a las 2:00 p.m.'
+      + (envio && envio.correoEnviado ? ' Enviamos la invitación' + (envio.calendario ? ' y el evento para el calendario' : '') + ' a ' + envio.correo + '. Si no la ves, revisa la carpeta de spam.' : '');
+    const mensaje = nombres.length > 1 ? 'Hola, somos ' + unir(nombres) + '. Queremos cambiar nuestra respuesta para el matrimonio: '
+      : 'Hola, soy ' + nombres[0] + '. Quiero cambiar mi respuesta para el matrimonio: ';
+    document.querySelectorAll('[data-cambio]').forEach(a => a.href = 'https://wa.me/' + a.dataset.cambio + '?text=' + encodeURIComponent(mensaje));
     mostrar('listo');
-    $('listo').focus({preventScroll: true});
-    $('confirmar').scrollIntoView();
+    if (envio) { $('listo').focus({preventScroll: true}); $('confirmar').scrollIntoView(); }
   }
 
   $('formulario').addEventListener('submit', async e => {
@@ -279,7 +293,7 @@ footer a{display:inline-block;padding:4px 0}
       const r = await guardar({id, nombres: personas.map(p => p.nombre), asisten, correo});
       if (!r.ok) throw new Error(r.error);
       personas = personas.map((p, i) => ({nombre: p.nombre, asiste: asisten[i]}));
-      pintarListo(correo, r.correoEnviado, r.calendario);
+      pintarListo({correo, correoEnviado: r.correoEnviado, calendario: r.calendario});
     } catch (err) {
       $('error').textContent = 'No se pudo enviar. Tu respuesta sigue aquí: intenta de nuevo.';
     } finally { boton.disabled = false; boton.textContent = 'Confirmar'; }
@@ -291,7 +305,6 @@ footer a{display:inline-block;padding:4px 0}
     $('preguntas').querySelector('input').focus();
   });
   $('reintentar').addEventListener('click', abrir);
-  $('cambiar').addEventListener('click', () => { pintarFormulario(); $('confirmar').scrollIntoView(); });
 
   $('calendario').href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
     action: 'TEMPLATE', text: 'Matrimonio de Esteban y Valentina',
