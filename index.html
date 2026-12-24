@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<title>Esteban & Valentina: confirma tu asistencia</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Nos casamos el 27 de febrero de 2027 en Llanogrande, Antioquia. Confirma aquí tu asistencia antes del 20 de enero.">
+<meta property="og:title" content="Esteban & Valentina · 27 de febrero de 2027">
+<meta property="og:description" content="Confirma aquí tu asistencia antes del 20 de enero de 2027.">
+<meta property="og:image" content="https://emunera10-cyber.github.io/estebanyvalentina/img/compartir.jpg">
+<meta property="og:url" content="https://emunera10-cyber.github.io/estebanyvalentina/">
+<meta name="theme-color" content="#EEEDE7">
+<style>
+@font-face{font-family:Cinzel;src:url(fonts/cinzel.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Onest;src:url(fonts/onest.woff2) format("woff2");font-weight:300 600;font-display:swap}
+:root{color-scheme:light;--papel:#EEEDE7;--tinta:#020202;--cafe:#806749;--cafe-claro:#A0886D;--error:#8E2F1F}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font:350 17px/1.55 Onest,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:3px}
+h1,h2{font-family:Cinzel,"Times New Roman",serif;font-weight:400;text-transform:uppercase;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.2vw,50px);line-height:1.08;letter-spacing:-.045em}
+h3{font-size:21px;font-weight:400;line-height:1.35;margin:0}
+p{margin:0}
+[hidden]{display:none!important}
+.ancho{width:min(1136px,100% - 48px);margin-inline:auto}
+:focus-visible{outline:2px solid var(--cafe);outline-offset:3px}
+
+/* Portada */
+.portada{margin-top:14px;position:relative;height:min(77vh,692px);min-height:440px;background:#1b1b1b url(img/portada.jpg) 44% 30%/cover;color:var(--papel);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 20px 78px}
+.portada h1{font-size:clamp(34px,5.4vw,68px);line-height:1.08;letter-spacing:-.02em}
+.portada p{font-size:clamp(16px,2vw,25px);font-weight:300;margin-top:8px}
+
+/* Confirmación */
+#confirmar{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px 88px;padding-block:112px;align-items:start}
+.intro p{margin-top:22px;max-width:36ch}
+.intro img{width:min(340px,80%);margin-top:44px}
+.campo{display:block;font-size:21px;margin-bottom:10px}
+input[type=email]{width:100%;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--tinta);border-radius:0;padding:12px 0}
+input:focus{outline:0;border-bottom-color:var(--cafe);box-shadow:0 1px 0 var(--cafe)}
+::placeholder{color:#6b675f;opacity:1}
+.boton{font:600 18px/1.2 Onest,Arial,sans-serif;color:var(--papel);background:var(--cafe);border:0;border-radius:11px;padding:15px 30px;min-height:50px;cursor:pointer;text-decoration:none;display:inline-block}
+.boton:hover{background:#6b553b}
+.boton:disabled{opacity:.6;cursor:default}
+.enlace{font:inherit;background:none;border:0;padding:12px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:inherit}
+.hola{font:400 clamp(27px,3vw,36px)/1.15 Cinzel,"Times New Roman",serif;letter-spacing:-.03em;text-transform:uppercase;margin-bottom:8px}
+.nota{font-size:15.5px;margin-top:22px}
+.error{color:var(--error);font-weight:500;margin-top:14px}
+.error:empty{display:none}
+.accion{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center}
+fieldset{border:0;margin:28px 0 0;padding:0}
+legend{padding:0}
+.opciones{display:flex;gap:8px}
+.opciones label{position:relative;cursor:pointer}
+.opciones input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%}
+.opciones span{display:block;border:1px solid var(--cafe-claro);border-radius:11px;padding:10px 17px;min-height:44px;font-size:16px;white-space:nowrap}
+.opciones input:checked+span{background:var(--cafe);border-color:var(--cafe);color:var(--papel);font-weight:500}
+.opciones input:focus-visible+span{outline:2px solid var(--cafe);outline-offset:3px}
+.falta .opciones span{border-color:var(--error)}
+.bloque{margin-top:34px}
+#listo img{width:min(300px,70%);margin-bottom:26px}
+#listo h2{font-size:clamp(28px,3.4vw,40px)}
+#listo h2+p{margin-top:14px}
+
+/* El día */
+.dia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 72px;padding-bottom:120px}
+.lugar{display:flex;flex-direction:column}
+.lugar img{height:380px;width:100%;object-fit:contain;object-position:left bottom;margin-bottom:34px}
+.lugar h2{font-size:clamp(28px,3.4vw,42px)}
+.lugar p{margin:18px 0 24px;font-weight:500}
+.lugar .boton{align-self:flex-start}
+
+/* Cierre */
+.foto{width:100%;height:min(54vw,560px);object-fit:cover;object-position:50% 30%}
+footer{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:28px 64px;padding-block:56px 64px;align-items:end}
+footer a{display:inline-block;padding:4px 0}
+@media(max-width:820px){
+  body{font-size:16.5px}
+  .portada{height:58svh;min-height:360px;padding-bottom:40px;background-position:43% 30%}
+  #confirmar{grid-template-columns:minmax(0,1fr);gap:34px;padding-block:48px 72px}
+  .intro p{margin-top:14px}
+  .intro img{display:none}
+  .opciones span{padding-block:13px;min-height:50px}
+  #enviar{width:100%}
+  .dia{grid-template-columns:minmax(0,1fr);padding-bottom:80px}
+  .lugar img{height:300px}
+  .foto{height:80vw}
+  footer{grid-template-columns:minmax(0,1fr);align-items:start}
+}
+@media(max-width:520px){.opciones label{flex:1}.opciones span{text-align:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="portada">
+  <h1>Esteban & Valentina</h1>
+  <p>Febrero 27 del 2027 · Llanogrande, Antioquia</p>
+</header>
+
+<main>
+<section id="confirmar" class="ancho">
+  <div class="intro">
+    <h2>Confirma tu asistencia</h2>
+    <p>Hemos reservado cada lugar con especial cuidado. Por favor confirma antes del <strong>20 de enero de 2027</strong>.</p>
+    <img src="img/sobre.jpg" alt="" width="760" height="526">
+  </div>
+
+  <div id="panel" aria-live="polite">
+    <div id="aviso">
+      <h3 id="aviso-texto">Un momento…</h3>
+      <div class="accion"><button class="boton" type="button" id="reintentar" hidden>Intentar de nuevo</button></div>
+    </div>
+
+    <form id="formulario" novalidate hidden>
+      <p class="hola" id="hola"></p>
+      <p id="previa" hidden></p>
+      <div id="preguntas"></div>
+      <button class="enlace" type="button" id="por-persona">¿No van todos? Responder por persona</button>
+      <div class="bloque" id="bloque-correo">
+        <label class="campo" for="correo" id="titulo-correo">Tu correo electrónico</label>
+        <input id="correo" type="email" maxlength="120" autocomplete="email" placeholder="Ahí llegará la invitación">
+      </div>
+      <p class="error" id="error" role="alert"></p>
+      <div class="accion"><button class="boton" id="enviar">Confirmar</button></div>
+      <p class="nota" id="nota-demo" hidden>Vista de prueba: no se guardan respuestas ni se envían correos.</p>
+    </form>
+
+    <div id="listo" tabindex="-1" hidden>
+      <img id="listo-img" src="img/baile.jpg" alt="">
+      <h2 id="listo-titulo"></h2>
+      <p id="listo-texto"></p>
+      <div class="accion">
+        <a class="boton" id="calendario" target="_blank" rel="noopener">Agregar a Google Calendar</a>
+        <button class="enlace" type="button" id="cambiar">Cambiar la respuesta</button>
+      </div>
+    </div>
+    <p class="nota">¿Tienes alguna duda? Escríbele a <a href="https://wa.me/573015972203">Esteban</a> o a <a href="https://wa.me/573175754658">Valentina</a>.</p>
+  </div>
+</section>
+
+<section class="dia ancho" aria-label="El día de nuestra boda">
+  <div class="lugar">
+    <img src="img/iglesia.jpg" alt="Ilustración de la iglesia" loading="lazy">
+    <h2>Nuestra ceremonia</h2>
+    <p>Iglesia Nuestra Señora de Chiquinquirá - El Tablazo<br>Llanogrande, Antioquia<br>2:00 p.m.</p>
+    <a class="boton" href="https://waze.com/ul/hd346gnkkz" target="_blank" rel="noopener">Ubicación</a>
+  </div>
+  <div class="lugar">
+    <img src="img/recepcion.jpg" alt="Ilustración del restaurante La Hoguera" loading="lazy">
+    <h2>Nuestra recepción</h2>
+    <p>Restaurante La Hoguera<br>Vereda Cabeceras, Rionegro<br>3:30 p.m.</p>
+    <a class="boton" href="https://waze.com/ul/hd346eth4j" target="_blank" rel="noopener">Ubicación</a>
+  </div>
+</section>
+</main>
+
+<img class="foto" src="img/columpio.jpg" alt="Esteban y Valentina en un columpio" loading="lazy">
+<footer class="ancho">
+  <p>Vestimenta, horarios y preguntas frecuentes en <a href="https://valentinauribe.my.canva.site/estebanyvalentina" target="_blank" rel="noopener">nuestra invitación</a>.</p>
+  <p>Esteban Múnera Mejía<br><a href="https://wa.me/573015972203">(301) 597-2203</a></p>
+  <p>Valentina Uribe Villa<br><a href="https://wa.me/573175754658">(317) 575-4658</a></p>
+</footer>
+
+<script>
+{
+  // Dirección de la aplicación web de Google Apps Script (ver Code.gs).
+  // Vacía = vista de prueba: el formulario funciona, pero no guarda nada.
+  const ENDPOINT = '';
+
+  const $ = id => document.getElementById(id);
+  const id = new URLSearchParams(location.search).get('i') || '';  // enlace de cada invitado: …/?i=ID
+  let personas = [];      // [{nombre, asiste: true | false | null}]
+  let separadas = false;  // true = una pregunta por persona
+
+  const unir = n => n.length < 2 ? n.join('') : n.slice(0, -1).join(', ') + ' & ' + n[n.length - 1];
+  const mostrar = x => ['aviso', 'formulario', 'listo'].forEach(y => $(y).hidden = y !== x);
+  const campos = () => [...document.querySelectorAll('#preguntas fieldset')];
+  const elegidos = () => campos().map(f => f.querySelector('input:checked')?.value);
+
+  function avisar(texto, reintentar) {
+    $('aviso-texto').textContent = texto;
+    $('reintentar').hidden = !reintentar;
+    mostrar('aviso');
+  }
+
+  async function guardar(datos) {
+    if (!ENDPOINT) return {ok: true, correoEnviado: false};
+    // text/plain evita la consulta previa de CORS, que Apps Script no responde.
+    const r = await fetch(ENDPOINT, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(datos)});
+    return r.json();
+  }
+
+  const verCorreo = () => { $('bloque-correo').hidden = elegidos().every(v => v === 'no'); };
+
+  function pregunta(i, titulo, si, no, valor) {
+    const f = document.createElement('fieldset'), l = document.createElement('legend'), o = document.createElement('div');
+    l.className = 'campo'; l.textContent = titulo; o.className = 'opciones';
+    [['si', si, true], ['no', no, false]].forEach(([v, texto, b]) => {
+      const lab = document.createElement('label'), inp = document.createElement('input'), s = document.createElement('span');
+      inp.type = 'radio'; inp.name = 'asiste' + i; inp.value = v; inp.checked = valor === b;
+      inp.addEventListener('change', () => { f.classList.remove('falta'); verCorreo(); });
+      s.textContent = texto;
+      lab.append(inp, s); o.append(lab);
+    });
+    f.append(l, o);
+    return f;
+  }
+
+  function pintarPreguntas() {
+    const varias = personas.length > 1;
+    $('preguntas').replaceChildren(...(separadas
+      ? personas.map((p, i) => pregunta(i, p.nombre, 'Sí, asistirá', 'No podrá ir', p.asiste))
+      : [varias ? pregunta(0, '¿Nos acompañan?', 'Sí, asistiremos', 'No podremos ir', personas[0].asiste)
+        : pregunta(0, '¿Nos acompañas?', 'Sí, asistiré', 'No podré ir', personas[0].asiste)]));
+    $('por-persona').hidden = !varias || separadas;
+    verCorreo();
+  }
+
+  function pintarFormulario() {
+    const varias = personas.length > 1;
+    separadas = personas.some(p => p.asiste !== personas[0].asiste);
+    $('hola').textContent = unir(personas.map(p => p.nombre));
+    $('previa').hidden = personas.some(p => typeof p.asiste !== 'boolean');
+    $('previa').textContent = varias ? 'Ya recibimos su respuesta. Si algo cambió, pueden actualizarla aquí.' : 'Ya recibimos tu respuesta. Si algo cambió, puedes actualizarla aquí.';
+    $('titulo-correo').textContent = varias ? 'Un correo electrónico' : 'Tu correo electrónico';
+    $('error').textContent = '';
+    pintarPreguntas();
+    mostrar('formulario');
+  }
+
+  async function abrir() {
+    if (!ENDPOINT) { personas = [{nombre: 'Andrés', asiste: null}, {nombre: 'Santiago', asiste: null}]; pintarFormulario(); return; }
+    if (!id) { avisar('Para confirmar, abre el enlace personal que te enviamos por WhatsApp.'); return; }
+    avisar('Un momento…');
+    const consultar = async () => (await fetch(ENDPOINT + '?i=' + encodeURIComponent(id), {signal: AbortSignal.timeout(20000)})).json();
+    try {
+      // Google a veces falla en la primera consulta: se intenta dos veces.
+      const r = await consultar().catch(consultar);
+      if (r.ok) { personas = r.personas; pintarFormulario(); }
+      else if (r.error === 'enlace') avisar('No reconocemos este enlace. Revisa que esté completo o escríbenos.');
+      else avisar('No pudimos abrir tu invitación.', true);
+    } catch (e) { avisar('No pudimos abrir tu invitación. Revisa tu conexión.', true); }
+  }
+
+  function pintarListo(correo, correoEnviado) {
+    const van = personas.filter(p => p.asiste).map(p => p.nombre);
+    $('listo-img').hidden = $('calendario').hidden = !van.length;
+    $('listo-titulo').textContent = van.length ? '¡Gracias, ' + unir(van) + '!' : 'Gracias por avisarnos';
+    $('listo-texto').textContent = van.length
+      ? (van.length > 1 ? 'Su' : 'Tu') + ' asistencia quedó confirmada. Nos vemos el sábado 27 de febrero a la 1:30 p.m. en la iglesia. La ceremonia empieza a las 2:00 p.m.'
+        + (correoEnviado ? ' Enviamos la invitación a ' + correo + '. Si no la ves, revisa la carpeta de spam.' : '')
+      : (personas.length > 1 ? 'Los' : 'Te') + ' vamos a extrañar ese día. Si algo cambia, puedes volver a abrir este enlace.';
+    mostrar('listo');
+    $('listo').focus({preventScroll: true});
+    $('confirmar').scrollIntoView();
+  }
+
+  $('formulario').addEventListener('submit', async e => {
+    e.preventDefault();
+    const respuestas = elegidos();
+    campos().forEach((f, i) => f.classList.toggle('falta', !respuestas[i]));
+    if (respuestas.some(v => !v)) {
+      $('error').textContent = separadas ? 'Marca una respuesta por cada persona.' : personas.length > 1 ? 'Marca si nos acompañan.' : 'Marca si nos acompañas.';
+      campos()[respuestas.findIndex(v => !v)].querySelector('input').focus(); return;
+    }
+    const asisten = personas.map((p, i) => respuestas[separadas ? i : 0] === 'si');
+    const correo = asisten.includes(true) ? $('correo').value.trim() : '';
+    if (asisten.includes(true) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
+      $('error').textContent = correo ? 'Revisa el correo electrónico.' : 'Escribe un correo para enviar la invitación.';
+      $('correo').focus(); return;
+    }
+    $('error').textContent = '';
+    const boton = $('enviar');
+    boton.disabled = true; boton.textContent = 'Enviando…';
+    try {
+      const r = await guardar({id, nombres: personas.map(p => p.nombre), asisten, correo});
+      if (!r.ok) throw new Error(r.error);
+      personas = personas.map((p, i) => ({nombre: p.nombre, asiste: asisten[i]}));
+      pintarListo(correo, r.correoEnviado);
+    } catch (err) {
+      $('error').textContent = 'No se pudo enviar. Tu respuesta sigue aquí: intenta de nuevo.';
+    } finally { boton.disabled = false; boton.textContent = 'Confirmar'; }
+  });
+
+  $('por-persona').addEventListener('click', () => {
+    separadas = true;
+    pintarPreguntas();
+    $('preguntas').querySelector('input').focus();
+  });
+  $('reintentar').addEventListener('click', abrir);
+  $('cambiar').addEventListener('click', () => { pintarFormulario(); $('confirmar').scrollIntoView(); });
+
+  $('calendario').href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
+    action: 'TEMPLATE', text: 'Matrimonio de Esteban y Valentina',
+    dates: '20270227T133000/20270227T220000', ctz: 'America/Bogota',
+    location: 'Iglesia Nuestra Señora de Chiquinquirá, El Tablazo, Llanogrande, Antioquia',
+    details: 'Llegada 1:30 p.m. · Ceremonia 2:00 p.m. · Recepción 3:30 p.m. en el Restaurante La Hoguera, Vereda Cabeceras, Rionegro.'
+  });
+
+  $('nota-demo').hidden = !!ENDPOINT;
+  abrir();
+}
+</script>
+</body>
+</html>
