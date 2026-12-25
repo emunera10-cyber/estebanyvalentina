@@ -330,7 +330,7 @@ footer a{display:inline-block;padding:4px 0}
   function pintarPreguntas() {
     const varias = personas.length > 1;
     $('preguntas').replaceChildren(...(separadas
-      ? personas.map((p, i) => pregunta(i, p.nombre, 'Sí, asistirá', 'No podrá ir', p.asiste))
+      ? personas.map((p, i) => pregunta(i, p.nombre, 'Sí, asistiré', 'No podré ir', p.asiste))
       : [varias ? pregunta(0, '¿Nos acompañan?', 'Sí, asistiremos', 'No podremos ir', personas[0].asiste)
         : pregunta(0, '¿Nos acompañas?', 'Sí, asistiré', 'No podré ir', personas[0].asiste)]));
     $('por-persona').hidden = !varias || separadas;
