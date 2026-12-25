@@ -109,7 +109,7 @@ legend{padding:0}
 #confirmar.gracias{display:block}
 #listo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 72px;align-items:center}
 #listo:focus{outline:0}
-#listo img{width:100%;aspect-ratio:4/3.6;object-fit:cover;object-position:62% 40%}
+#listo img{width:100%;aspect-ratio:1;object-fit:cover}
 #listo h2{font-size:clamp(34px,4.6vw,56px)}
 #listo p{margin-top:14px}
 #listo-texto{font-size:1.12em}
@@ -195,7 +195,7 @@ footer a{display:inline-block;padding:4px 0}
     </form>
 
     <div id="listo" tabindex="-1" hidden>
-      <img src="img/columpio.jpg" alt="Esteban y Valentina en un columpio" width="1270" height="952">
+      <img src="img/gracias.jpg" alt="Esteban y Valentina, abrazados y sonriendo" width="1100" height="1100">
       <div>
       <h2 id="listo-titulo"></h2>
       <p id="listo-texto"></p>
@@ -381,7 +381,6 @@ footer a{display:inline-block;padding:4px 0}
     const porque = varios ? 'Si recibieron esta invitación es porque ocupan un lugar especial en nuestras vidas y son muy importantes para nosotros dos'
       : 'Si recibiste esta invitación es porque ocupas un lugar especial en nuestras vidas y eres muy importante para nosotros dos';
     $('confirmar').classList.add('gracias');
-    $('foto').hidden = true;  // la misma foto ya acompaña el agradecimiento
     recordar(true);
     $('calendario').parentElement.hidden = !van.length || !envio || !!envio.calendario;
     $('listo-titulo').textContent = '¡Gracias, ' + unir(van.length ? van : nombres) + '!';
