@@ -44,9 +44,44 @@ p{margin:0}
 .portada h1{font-size:clamp(34px,5.4vw,68px);line-height:1.08;letter-spacing:-.02em}
 .portada p{font-size:clamp(16px,2vw,25px);font-weight:300;margin-top:8px}
 
+/* Sobre de entrada */
+#sobre{position:fixed;inset:0;z-index:9;background:var(--papel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding:24px;text-align:center;overflow:hidden;transition:opacity .8s,visibility .8s}
+.cerrado{overflow:hidden}
+.para{min-height:112px;display:flex;flex-direction:column;justify-content:flex-end;transition:opacity .4s}
+.para b{font:400 clamp(30px,8vw,52px)/1.1 Cinzel,"Times New Roman",serif;letter-spacing:-.03em;text-transform:uppercase;text-wrap:balance;max-width:16em}
+.para span{margin-top:10px;font-size:18px}
+#abrir{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;display:block;width:min(400px,82vw)}
+#abrir:focus-visible{outline-offset:12px}
+.pieza{position:relative;display:block;aspect-ratio:760/523;perspective:1100px;filter:drop-shadow(0 14px 20px #80674938)}
+.pieza>*{position:absolute;left:0;top:0;width:100%}
+.fondo{inset:6% 3.2% 5.4% 3.4%;width:auto!important;background:#d8cdbb;border:1px solid #b9a78d}
+.pieza .carta{left:7%;top:12%;width:86%;box-shadow:0 2px 10px #0003;z-index:1}
+.solapa{height:100%;transform-origin:50% 5.9%;transform-style:preserve-3d;transition:transform .8s ease-in-out,z-index 0s .42s;z-index:3}
+.solapa *{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.solapa i{transform:rotateY(180deg);background:#e4dbcc;clip-path:polygon(3.6% 5.8%,9.6% 18.6%,50% 69%,90.4% 18.6%,97% 5.8%)}
+.bolsillo{z-index:2}
+.toque{display:inline-block;margin-top:34px;transition:opacity .3s;animation:latir 2.4s ease-in-out infinite}
+@keyframes latir{50%{transform:scale(1.045)}}
+.abierto .para,.abierto .toque{opacity:0}
+.abierto .solapa{transform:rotateX(180deg);z-index:0}
+.abierto .carta{animation:salir 1.9s ease-in-out .7s forwards}
+@keyframes salir{45%{transform:translateY(-101%);z-index:1}46%{z-index:4}100%{transform:translateY(16%) scale(1.2);z-index:4}}
+#sobre.fuera{opacity:0;visibility:hidden}
+
+/* Aparición suave: solo si el navegador puede mostrarla */
+.suave{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.suave.visto{opacity:1;transform:none}
+
+/* Cuenta regresiva */
+.faltan{text-align:center;padding-bottom:104px}
+.faltan b{display:block;font:400 clamp(76px,13vw,132px)/1 Cinzel,"Times New Roman",serif;letter-spacing:-.04em;color:var(--cafe)}
+.faltan p{text-wrap:balance;font-size:clamp(18px,2vw,22px);margin-top:10px}
+
 /* Confirmación */
 #confirmar{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px 88px;padding-block:112px;align-items:start}
-.intro p{margin-top:22px;max-width:36ch}
+.intro h2{font-size:clamp(38px,5.4vw,64px)}
+.intro p{margin-top:22px;max-width:38ch}
+.intro .parati{font-size:21px;margin-top:12px}
 .intro img{width:min(340px,80%);margin-top:44px}
 .campo{display:block;font-size:21px;margin-bottom:10px}
 input[type=email]{width:100%;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--tinta);border-radius:0;padding:12px 0}
@@ -56,7 +91,6 @@ input:focus{outline:0;border-bottom-color:var(--cafe);box-shadow:0 1px 0 var(--c
 .boton:hover{background:#6b553b}
 .boton:disabled{opacity:.6;cursor:default}
 .enlace{font:inherit;background:none;border:0;padding:12px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:inherit}
-.hola{font:400 clamp(27px,3vw,36px)/1.15 Cinzel,"Times New Roman",serif;letter-spacing:-.03em;text-transform:uppercase;margin-bottom:8px}
 .nota{font-size:15.5px;margin-top:22px}
 .error{color:var(--error);font-weight:500;margin-top:14px}
 .error:empty{display:none}
@@ -71,8 +105,12 @@ legend{padding:0}
 .opciones input:focus-visible+span{outline:2px solid var(--cafe);outline-offset:3px}
 .falta .opciones span{border-color:var(--error)}
 .bloque{margin-top:34px}
-#listo img{width:min(300px,70%);margin-bottom:26px}
-#listo h2{font-size:clamp(28px,3.4vw,40px)}
+.gracias .intro{display:none}
+#confirmar.gracias{display:block}
+#listo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 72px;align-items:center}
+#listo:focus{outline:0}
+#listo img{width:100%;aspect-ratio:4/3.6;object-fit:cover;object-position:62% 40%}
+#listo h2{font-size:clamp(34px,4.6vw,56px)}
 #listo p{margin-top:14px}
 #listo-texto{font-size:1.12em}
 
@@ -94,6 +132,8 @@ footer a{display:inline-block;padding:4px 0}
   .portada{height:58svh;min-height:360px;padding-bottom:40px;background-position:43% 30%}
   #confirmar{grid-template-columns:minmax(0,1fr);gap:34px;padding-block:48px 72px}
   .intro p{margin-top:14px}
+  #listo{grid-template-columns:minmax(0,1fr);gap:30px}
+  .faltan{padding-bottom:76px}
   .intro img{display:none}
   .opciones span{padding-block:13px;min-height:50px}
   #enviar{width:100%}
@@ -103,10 +143,24 @@ footer a{display:inline-block;padding:4px 0}
   footer{grid-template-columns:minmax(0,1fr);align-items:start}
 }
 @media(max-width:520px){.opciones label{flex:1}.opciones span{text-align:center}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-height:640px){#sobre{gap:18px}#abrir{width:min(300px,70vw)}.para{min-height:88px}.toque{margin-top:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toque{animation:none}.solapa{transition:none}.abierto .carta{animation:none}}
 </style>
 </head>
 <body>
+<div id="sobre" role="dialog" aria-modal="true" aria-label="Invitación de Esteban y Valentina">
+  <p class="para" aria-live="polite"><b id="sobre-nombre"></b><span id="sobre-texto"></span></p>
+  <button id="abrir" type="button">
+    <span class="pieza" aria-hidden="true">
+      <span class="fondo"></span>
+      <img class="carta" src="img/tarjeta.jpg" alt="" width="1200" height="630">
+      <img class="bolsillo" src="img/sobre-bolsillo.webp" alt="" width="760" height="523">
+      <span class="solapa"><img src="img/sobre-solapa.webp" alt="" width="760" height="523"><i></i></span>
+    </span>
+    <span class="boton toque">Haz clic para abrir</span>
+  </button>
+</div>
+<div id="pagina">
 <header class="portada">
   <h1>Esteban & Valentina</h1>
   <p>Febrero 27 del 2027 · Llanogrande, Antioquia</p>
@@ -115,10 +169,11 @@ footer a{display:inline-block;padding:4px 0}
 <main>
 <section id="confirmar" class="ancho">
   <div class="intro">
-    <h2>Confirma tu asistencia</h2>
+    <h2 id="hola">Confirma tu asistencia</h2>
+    <p class="parati" id="parati" hidden></p>
     <p>Hay días que se convierten en recuerdos para toda la vida. Para nosotros, este es uno de ellos.</p>
-    <p>Cada persona que nos acompañe ocupa un lugar especial en nuestras vidas. Agradecemos de corazón tu confirmación antes del <strong>20 de enero de 2027</strong>.</p>
-    <img src="img/sobre.jpg" alt="" width="760" height="526">
+    <p>Cada persona que nos acompañe ocupa un lugar especial en nuestras vidas. Agradecemos de corazón <span id="tusu">tu</span> confirmación antes del <strong>20 de enero de 2027</strong>.</p>
+    <img src="img/baile.jpg" alt="" width="800" height="664">
   </div>
 
   <div id="panel" aria-live="polite">
@@ -128,7 +183,6 @@ footer a{display:inline-block;padding:4px 0}
     </div>
 
     <form id="formulario" novalidate hidden>
-      <p class="hola" id="hola"></p>
       <div id="preguntas"></div>
       <button class="enlace" type="button" id="por-persona">¿No van todos? Responder por persona</button>
       <div class="bloque" id="bloque-correo">
@@ -141,16 +195,23 @@ footer a{display:inline-block;padding:4px 0}
     </form>
 
     <div id="listo" tabindex="-1" hidden>
-      <img id="listo-img" src="img/baile.jpg" alt="">
+      <img src="img/columpio.jpg" alt="Esteban y Valentina en un columpio" width="1270" height="952">
+      <div>
       <h2 id="listo-titulo"></h2>
       <p id="listo-texto"></p>
       <p id="listo-oracion"></p>
       <p id="listo-datos"></p>
       <div class="accion"><a class="boton" id="calendario" target="_blank" rel="noopener">Agregar a Google Calendar</a></div>
       <p class="nota">¿Cambió algo? Escríbele por WhatsApp a <a data-cambio="573015972203" target="_blank" rel="noopener">Esteban</a> o a <a data-cambio="573175754658" target="_blank" rel="noopener">Valentina</a>.</p>
+      </div>
     </div>
     <p class="nota" id="dudas">¿Tienes alguna duda? Escríbele a <a href="https://wa.me/573015972203">Esteban</a> o a <a href="https://wa.me/573175754658">Valentina</a>.</p>
   </div>
+</section>
+
+<section class="faltan ancho" id="faltan" hidden>
+  <b id="dias"></b>
+  <p id="dias-texto"></p>
 </section>
 
 <section class="dia ancho" aria-label="El día de nuestra boda">
@@ -171,12 +232,13 @@ footer a{display:inline-block;padding:4px 0}
 </section>
 </main>
 
-<img class="foto" src="img/columpio.jpg" alt="Esteban y Valentina en un columpio" loading="lazy">
+<img class="foto" id="foto" src="img/columpio.jpg" alt="Esteban y Valentina en un columpio" loading="lazy">
 <footer class="ancho">
   <p>Vestimenta, horarios y preguntas frecuentes en <a href="https://valentinauribe.my.canva.site/estebanyvalentina" target="_blank" rel="noopener">nuestra invitación</a>.</p>
   <p>Esteban Múnera Mejía<br><a href="https://wa.me/573015972203">(301) 597-2203</a></p>
   <p>Valentina Uribe Villa<br><a href="https://wa.me/573175754658">(317) 575-4658</a></p>
 </footer>
+</div>
 
 <script>
 {
@@ -188,6 +250,45 @@ footer a{display:inline-block;padding:4px 0}
   const id = new URLSearchParams(location.search).get('i') || '';  // enlace de cada invitado: …/?i=ID
   let personas = [];      // [{nombre, asiste: true | false | null}]
   let separadas = false;  // true = una pregunta por persona
+
+  // ---------- sobre de entrada ----------
+  // Quien ya respondió en este celular entra directo a su confirmación.
+  const recordar = v => { try { return v ? localStorage.setItem('respondio-' + id, '1') : localStorage.getItem('respondio-' + id); } catch (e) { return null; } };
+  const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  function entrar() {
+    document.documentElement.classList.remove('cerrado');
+    $('pagina').inert = false;
+    $('sobre').classList.add('fuera');
+    setTimeout(() => $('sobre').remove(), 900);
+    aparecer();
+  }
+  if (recordar()) $('sobre').remove();
+  else {
+    document.documentElement.classList.add('cerrado');
+    $('pagina').inert = true;
+    $('abrir').addEventListener('click', () => {
+      if ($('sobre').classList.contains('abierto')) return;
+      $('sobre').classList.add('abierto');
+      setTimeout(entrar, quieto ? 300 : 3100);
+    });
+  }
+
+  // Los bloques aparecen a medida que se baja por la página.
+  function aparecer() {
+    if (quieto || !('IntersectionObserver' in window)) return;
+    const ojo = new IntersectionObserver(v => v.forEach(x => { if (x.isIntersecting) { x.target.classList.add('visto'); ojo.unobserve(x.target); } }), {threshold: .12});
+    document.querySelectorAll('.faltan, .lugar img, .lugar h2, .lugar p, .lugar a, #foto, footer p').forEach(e => { e.classList.add('suave'); ojo.observe(e); });
+  }
+
+  // Días completos entre hoy y la boda, según la fecha en Colombia.
+  function contar() {
+    const hoy = new Date(Date.now() - 5 * 36e5).toISOString().slice(0, 10);
+    const n = Math.round((Date.parse('2027-02-27') - Date.parse(hoy)) / 864e5);
+    $('faltan').hidden = n < 0;
+    $('dias').textContent = n || 'Hoy';
+    $('dias-texto').textContent = n > 1 ? 'días para comenzar ante Dios nuestra historia' : n ? 'día para comenzar ante Dios nuestra historia' : 'comienza ante Dios nuestra historia';
+  }
 
   const unir = n => n.length < 2 ? n.join('') : n.slice(0, -1).join(', ') + ' & ' + n[n.length - 1];
   const mostrar = x => {
@@ -239,15 +340,23 @@ footer a{display:inline-block;padding:4px 0}
   function pintarFormulario() {
     const varias = personas.length > 1;
     separadas = personas.some(p => p.asiste !== personas[0].asiste);
-    $('hola').textContent = unir(personas.map(p => p.nombre));
     $('titulo-correo').textContent = varias ? 'Un correo electrónico' : 'Tu correo electrónico';
     $('error').textContent = '';
     pintarPreguntas();
     mostrar('formulario');
   }
 
+  function saludar() {
+    const varias = personas.length > 1, nombres = unir(personas.map(p => p.nombre));
+    const texto = 'Esta invitación es para ' + (varias ? 'ustedes' : 'ti');
+    $('hola').textContent = nombres;
+    $('parati').textContent = texto; $('parati').hidden = false;
+    $('tusu').textContent = varias ? 'su' : 'tu';
+    if ($('sobre')) { $('sobre-nombre').textContent = nombres; $('sobre-texto').textContent = texto; }
+  }
+
   async function abrir() {
-    if (!ENDPOINT) { personas = [{nombre: 'Andrés', asiste: null}, {nombre: 'Santiago', asiste: null}]; pintarFormulario(); return; }
+    if (!ENDPOINT) { personas = [{nombre: 'Andrés', asiste: null}, {nombre: 'Santiago', asiste: null}]; saludar(); pintarFormulario(); return; }
     if (!id) { avisar('Para confirmar, abre el enlace personal que te enviamos por WhatsApp.'); return; }
     avisar('Un momento…');
     const consultar = async () => (await fetch(ENDPOINT + '?i=' + encodeURIComponent(id), {signal: AbortSignal.timeout(20000)})).json();
@@ -256,6 +365,7 @@ footer a{display:inline-block;padding:4px 0}
       const r = await consultar().catch(consultar);
       if (r.ok) {
         personas = r.personas;
+        saludar();
         // Quien ya respondió ve su confirmación. Los cambios se piden por WhatsApp.
         if (personas.every(p => typeof p.asiste === 'boolean')) pintarListo(); else pintarFormulario();
       }
@@ -270,7 +380,9 @@ footer a{display:inline-block;padding:4px 0}
     const varios = (van.length || nombres.length) > 1;
     const porque = varios ? 'Si recibieron esta invitación es porque ocupan un lugar especial en nuestras vidas y son muy importantes para nosotros dos'
       : 'Si recibiste esta invitación es porque ocupas un lugar especial en nuestras vidas y eres muy importante para nosotros dos';
-    $('listo-img').hidden = !van.length;
+    $('confirmar').classList.add('gracias');
+    $('foto').hidden = true;  // la misma foto ya acompaña el agradecimiento
+    recordar(true);
     $('calendario').parentElement.hidden = !van.length || !envio || !!envio.calendario;
     $('listo-titulo').textContent = '¡Gracias, ' + unir(van.length ? van : nombres) + '!';
     $('listo-texto').textContent = van.length
@@ -329,6 +441,8 @@ footer a{display:inline-block;padding:4px 0}
   });
 
   $('nota-demo').hidden = !!ENDPOINT;
+  contar();
+  if (!$('sobre')) aparecer();
   abrir();
 }
 </script>
